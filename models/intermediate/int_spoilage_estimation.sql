@@ -1,10 +1,12 @@
-<<<<<<< HEAD
+
 {{ config(materialized='view') }}
 
 SELECT
     *,
+
     TARGET_TEMP_C + 5
         AS SPOILAGE_THRESHOLD_C,
+
     CASE
         WHEN PULP_TEMP_C >= TARGET_TEMP_C + 5
             THEN 0
@@ -15,7 +17,8 @@ SELECT
                     (TARGET_TEMP_C + 5) - PULP_TEMP_C
                 )
                 /
-                TEMP_CHANGE_RATE_C_PER_HOUR
+                NULLIF(TEMP_CHANGE_RATE_C_PER_HOUR, 0)
+
         ELSE NULL
     END AS ESTIMATED_TIME_TO_SPOIL_HOURS
 
