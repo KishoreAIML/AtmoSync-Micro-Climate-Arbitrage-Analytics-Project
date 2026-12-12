@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 {{ config(materialized='view') }}
 
 SELECT
@@ -74,6 +73,3 @@ SELECT
     ) AS DISTANCE_TO_MARKET_KM
 
 FROM {{ ref('int_spoilage_estimation') }}
-
-
->>>>>>> 748726a (arbitrage risk ananlysis datashboard)
