@@ -1,15 +1,9 @@
-
 {{ config(materialized='view') }}
 
 WITH temperature_history AS (
 
     SELECT
-        EVENT_ID,
-        CONTAINER_ID,
-        TIMESTAMP,
-        CARGO_NAME,
-        PULP_TEMP_C,
-        TARGET_TEMP_C,
+        *,
         LAG(PULP_TEMP_C) OVER (
             PARTITION BY CONTAINER_ID
             ORDER BY TIMESTAMP, EVENT_ID
@@ -25,14 +19,7 @@ WITH temperature_history AS (
 )
 
 SELECT
-    EVENT_ID,
-    CONTAINER_ID,
-    TIMESTAMP,
-    CARGO_NAME,
-    PULP_TEMP_C,
-    TARGET_TEMP_C,
-    PREVIOUS_PULP_TEMP_C,
-    PREVIOUS_TIMESTAMP,
+    *,
 
     PULP_TEMP_C - PREVIOUS_PULP_TEMP_C
         AS TEMP_CHANGE_C,
@@ -40,11 +27,7 @@ SELECT
     CASE
         WHEN PREVIOUS_TIMESTAMP IS NULL THEN NULL
 
-        WHEN DATEDIFF(
-            SECOND,
-            PREVIOUS_TIMESTAMP,
-            TIMESTAMP
-        ) = 0 THEN NULL
+        WHEN TIMESTAMP = PREVIOUS_TIMESTAMP THEN NULL
 
         ELSE
             (PULP_TEMP_C - PREVIOUS_PULP_TEMP_C)
