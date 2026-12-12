@@ -225,3 +225,23 @@ target/
 dbt_packages/
 logs/
 # end dbt Cloud content
+
+
+# Environment variables and secrets
+.env
+.env.*
+!.example.env
+!.env.example
+
+# Snowflake credentials
+.streamlit/secrets.toml
+
+# Python environments
+.venv/
+venv/
+env/
+
+# dbt generated files
+target/
+dbt_packages/
+logs/
