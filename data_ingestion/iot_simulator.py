@@ -206,27 +206,75 @@ if __name__ == "__main__":
 
     topic_name = "reefer-events"
 
-    simulator = ContainerSimulator(
-        container_id="DEMO-CN-909",
-        cargo_name="Demo Cargo",
-        original_value=15000.0,
-        target_temp_c=1.0,
-        drift_threshold_c=1.0,
-        dest_latitude=19.0760,
-        dest_longitude=72.8777,
-        market_ids=market_ids
-    )
+    container_ids = [
+        "DEMO-CN-901",
+        "DEMO-CN-902",
+        "DEMO-CN-903",
+        "DEMO-CN-904",
+        "DEMO-CN-905",
+        "DEMO-CN-906",
+        "DEMO-CN-907",
+        "DEMO-CN-908",
+        "DEMO-CN-909",
+        "DEMO-CN-910",
+        "DEMO-CN-911",
+        "DEMO-CN-912",
+        "DEMO-CN-913",
+        "DEMO-CN-914",
+        "DEMO-CN-915",
+        "DEMO-CN-916",
+        "DEMO-CN-917",
+        "DEMO-CN-918",
+        "DEMO-CN-919",
+        "DEMO-CN-920"
+    ]
 
-    DURATION_MINUTES = 5
+    cargo_names = [
+        "Avocado",
+        "Banana",
+        "Mango",
+        "Grapes",
+        "Strawberry",
+        "Apple",
+        "Orange",
+        "Pineapple",
+        "Papaya",
+        "Blueberry",
+        "Kiwi",
+        "Watermelon",
+        "Cherry",
+        "Peach",
+        "Pear",
+        "Lemon",
+        "Lime",
+        "Dragon Fruit",
+        "Pomegranate",
+        "Guava"
+    ]
+
+    DURATION_MINUTES = 30
     EVENT_INTERVAL_SECONDS = 1
 
     try:
-        simulator.run_simulation(
-            duration_minutes=DURATION_MINUTES,
-            interval_seconds=EVENT_INTERVAL_SECONDS,
-            producer=producer,
-            topic_name=topic_name
-        )
+        for container_id, cargo_name in zip(container_ids, cargo_names):
+            print(f"Starting simulation for {container_id}")
+            simulator = ContainerSimulator(
+                container_id=container_id,
+                cargo_name=cargo_name,
+                original_value=random.uniform(10000, 25000),
+                target_temp_c=random.uniform(0.5, 3.0),
+                drift_threshold_c=1.0,
+                dest_latitude=random.uniform(10, 25),
+                dest_longitude=random.uniform(70, 90),
+                market_ids=market_ids
+            )
+
+            simulator.run_simulation(
+                duration_minutes=DURATION_MINUTES,
+                interval_seconds=EVENT_INTERVAL_SECONDS,
+                producer=producer,
+                topic_name=topic_name
+            )
 
         producer.flush()
 

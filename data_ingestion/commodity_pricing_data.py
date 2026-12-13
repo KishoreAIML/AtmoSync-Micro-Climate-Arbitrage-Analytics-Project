@@ -4,6 +4,7 @@ import numpy as np
 from datetime import datetime, timedelta
 from dotenv import load_dotenv
 from snowflake.connector import connect
+import getpass
 
 load_dotenv()
 np.random.seed(42)
@@ -49,13 +50,15 @@ for _ in range(500):
         round(float(np.random.uniform(500, 10000)), 2),
         "MOCK"
     ))
+passcode = getpass.getpass("Enter current Snowflake TOTP code: ")
 conn = connect(
     user=os.environ["SNOWFLAKE_USER"],
     password=os.environ["SNOWFLAKE_PASSWORD"],
     account=os.environ["SNOWFLAKE_ACCOUNT"],
     warehouse=os.environ["SNOWFLAKE_WAREHOUSE"],
     database=os.environ["SNOWFLAKE_DATABASE"],
-    schema=os.environ["SNOWFLAKE_SCHEMA"]
+    schema=os.environ["SNOWFLAKE_SCHEMA"],
+    passcode=passcode
 )
 cursor = conn.cursor()
 try:
